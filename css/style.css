@@ -2,12 +2,12 @@
    Minimal, framework-free stylesheet. Light/dark follows the OS setting. */
 
 :root {
-	--bg: #faf9f6;
-	--bg-raised: #ffffff;
-	--text: #1c1b19;
-	--text-muted: #6b675f;
-	--border: #e6e2da;
-	--accent: #9a5b3f;
+	--bg: #ffffff;
+	--bg-raised: #f6f7f8;
+	--text: #1a1a1a;
+	--text-muted: #5f6368;
+	--border: #dfe1e4;
+	--accent: #1f4e79;
 	--accent-text: #ffffff;
 	--max: 58rem;
 	--font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
@@ -15,13 +15,13 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #171614;
-		--bg-raised: #201f1c;
-		--text: #ece9e3;
-		--text-muted: #a29c8f;
-		--border: #34312b;
-		--accent: #e0a483;
-		--accent-text: #171614;
+		--bg: #161719;
+		--bg-raised: #1f2023;
+		--text: #e8e8ea;
+		--text-muted: #9da0a6;
+		--border: #33353a;
+		--accent: #8ab4e0;
+		--accent-text: #161719;
 	}
 }
 
@@ -71,7 +71,7 @@ hr {
 
 /* Prose (plain paragraphs sitting directly in the page) stays capped at a
    comfortable reading measure even though the page frame itself is wider.
-   The CV's two-column sections, the projects grid and blog post bodies use
+   The CV's two-column sections, the entry lists and blog post bodies use
    the full width. */
 main.wrap > p, .profile-body p { max-width: 42rem; }
 
@@ -149,11 +149,7 @@ section.block {
 	margin: 2.5rem 0;
 }
 section.block > h2 {
-	text-transform: uppercase;
-	font-size: 0.8rem;
-	letter-spacing: 0.08em;
-	color: var(--text-muted);
-	font-weight: 600;
+	font-size: 1rem;
 }
 
 /* On wide viewports, give each CV section a label column instead of stacking
@@ -192,17 +188,13 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 .profile-body .role { color: var(--text-muted); font-size: 1rem; }
 
 .links-list, .contact-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.1rem 1.25rem;
 	margin: 0.25rem 0 0;
 	padding: 0;
 	list-style: none;
 	font-size: 0.95rem;
-}
-.links-list li, .contact-list li { display: inline; }
-.links-list li:not(:last-child)::after,
-.contact-list li:not(:last-child)::after {
-	content: "·";
-	color: var(--border);
-	margin: 0 0.5em;
 }
 
 /* ---------- CV ---------- */
@@ -238,37 +230,18 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 	font-size: 0.95rem;
 }
 
-/* ---------- card grid (used by Projects and Courses) ---------- */
+/* ---------- entry list (used by Projects and Courses) ---------- */
 
-.card-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-	gap: 1.5rem;
-	margin-bottom: 1.5rem;
+.entry-list { margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.entry-list > li {
+	padding: 1rem 0;
+	border-bottom: 1px dashed var(--border);
 }
-.card {
-	border: 1px solid var(--border);
-	border-radius: 8px;
-	padding: 1.1rem 1.25rem;
-}
-.card h3 { margin-top: 0; }
-.card .tags {
-	margin-top: 0.6rem;
-	font-size: 0.82rem;
-	color: var(--text-muted);
-}
-.card .tags span:not(:last-child)::after {
-	content: "·";
-	margin: 0 0.4em;
-}
-.card .links { margin-top: 0.6rem; font-size: 0.9rem; }
-.card .meta { margin-top: 0.3rem; font-size: 0.88rem; color: var(--text-muted); }
-.card ul.materials {
-	margin: 0.7rem 0 0;
-	padding-left: 1.1rem;
-	font-size: 0.9rem;
-}
-.card ul.materials li { margin-bottom: 0.3rem; }
+.entry-list > li:first-child { padding-top: 0.25rem; }
+.entry-list > li:last-child { border-bottom: none; }
+.entry-list h2 { font-size: 1.02rem; margin: 0 0 0.2rem; }
+.entry-list p { max-width: 42rem; margin: 0 0 0.3rem; font-size: 0.95rem; }
+.entry-list p:last-child { margin-bottom: 0; }
 
 /* ---------- blog ---------- */
 
@@ -339,9 +312,7 @@ main.wrap.wide > p { max-width: none; }
 .meta-table td:first-child { color: var(--text-muted); width: 9rem; white-space: nowrap; }
 
 /* Row of shortcuts under the meta block on the hub. */
-.quick-links { margin: 0 0 2rem; padding: 0; list-style: none; font-size: 0.95rem; }
-.quick-links li { display: inline; }
-.quick-links li:not(:last-child)::after { content: "·"; color: var(--border); margin: 0 0.5em; }
+.quick-links { display: flex; flex-wrap: wrap; gap: 0.1rem 1.25rem; margin: 0 0 2rem; padding: 0; list-style: none; font-size: 0.95rem; }
 
 table.sched { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 0.9rem; }
 table.sched th, table.sched td { border: 1px solid var(--border); padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
@@ -358,17 +329,16 @@ table.sched .lecture-name { display: block; font-weight: 600; margin-bottom: 0.2
 table.sched.readings { font-size: 0.82rem; }
 table.sched.readings td:nth-child(2), table.sched.readings th:nth-child(2) { width: auto; white-space: normal; color: inherit; }
 
-/* Materials column on the hub: one link per item, dot-separated. A lecture with
+/* Materials column on the hub: one link per item, set apart by space. A lecture with
    nothing published yet has an empty cell. Wide enough for Handout, Exercise and
    Data on one line; on a wide screen the list never wraps, on a phone it wraps
    between items only. */
 table.sched.hub td:last-child, table.sched.hub th:last-child { width: 19rem; }
-.mat { margin: 0; padding: 0; list-style: none; font-size: 0.88rem; }
-.mat li { display: inline; white-space: nowrap; }
+.mat { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.88rem; }
+.mat li { white-space: nowrap; }
 @media (min-width: 720px) {
-	table.sched.hub .mat { white-space: nowrap; }
+	table.sched.hub .mat { flex-wrap: nowrap; }
 }
-.mat li:not(:last-child)::after { content: "·"; color: var(--border); margin: 0 0.4em; }
 
 /* File links carry their type and size so a student knows what they are
    clicking before they click it. */
@@ -386,10 +356,10 @@ table.sched.hub td:last-child, table.sched.hub th:last-child { width: 19rem; }
 	/* Always print light, whatever the OS colour scheme. */
 	:root {
 		--bg: #ffffff;
-		--text: #1c1b19;
-		--text-muted: #5a564f;
-		--border: #cfcac0;
-		--accent: #9a5b3f;
+		--text: #1a1a1a;
+		--text-muted: #55585d;
+		--border: #c9ccd0;
+		--accent: #1f4e79;
 	}
 
 	/* ---------- printed CV (cv.html, see scripts/build-cv.sh) ---------- */
@@ -397,7 +367,7 @@ table.sched.hub td:last-child, table.sched.hub th:last-child { width: 19rem; }
 	@page {
 		size: A4;
 		margin: 16mm 17mm 18mm;
-		@bottom-center { content: counter(page) " / " counter(pages); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 8pt; color: #5a564f; }
+		@bottom-center { content: counter(page) " / " counter(pages); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 8pt; color: #55585d; }
 	}
 
 	body { font-size: 10pt; line-height: 1.4; background: #fff; }
@@ -409,14 +379,13 @@ table.sched.hub td:last-child, table.sched.hub th:last-child { width: 19rem; }
 	.cv-print-head { text-align: center; margin-bottom: 1.4rem; }
 	.cv-print-head .name { font-size: 20pt; font-weight: 600; letter-spacing: -0.01em; }
 	.cv-print-head .role { color: var(--text-muted); margin: 0.1rem 0 0.2rem; }
-	.cv-print-head .contact-list { font-size: 9pt; }
+	.cv-print-head .contact-list { justify-content: center; font-size: 9pt; }
 
 	/* Section heading above its content with a rule, as in a typeset CV,
 	   instead of the screen's label column. */
 	section.block { display: block; margin: 0 0 1.1rem; }
 	section.block > h2 {
-		font-size: 9pt;
-		color: var(--text);
+		font-size: 10.5pt;
 		border-bottom: 1px solid var(--border);
 		padding-bottom: 0.15rem;
 		margin: 0 0 0.5rem;
